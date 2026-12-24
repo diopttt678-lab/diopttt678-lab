@@ -1,15 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="200" viewBox="0 0 800 200" shape-rendering="crispEdges">
-  <rect width="800" height="200" fill="#1a0b2e"/>
   <defs>
-    <g id="t"><rect x="262" y="40" width="12" height="84"/><rect x="310" y="40" width="12" height="84"/><rect x="274" y="52" width="12" height="12"/><rect x="298" y="52" width="12" height="12"/><rect x="286" y="64" width="12" height="24"/><rect x="334" y="40" width="12" height="84"/><rect x="334" y="112" width="60" height="12"/><rect x="406" y="40" width="60" height="12"/><rect x="406" y="112" width="60" height="12"/><rect x="430" y="52" width="12" height="60"/><rect x="490" y="40" width="36" height="12"/><rect x="478" y="52" width="12" height="72"/><rect x="526" y="52" width="12" height="72"/><rect x="478" y="76" width="60" height="12"/></g>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#ff9e3d"/></linearGradient>
-    <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".25"/></pattern>
+    <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect x="1" y="2" width="1" height="1" fill="#F2EBD9" opacity=".35"/>
+      <rect x="6" y="5" width="1" height="1" fill="#F2EBD9" opacity=".2"/>
+      <rect x="3" y="8" width="1" height="1" fill="#F2EBD9" opacity=".25"/>
+    </pattern>
+    <pattern id="win" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="4" y="3" width="4" height="6" fill="#1B3A8C"/>
+    </pattern>
+    <g id="city">
+      <rect x="0" y="0" width="60" height="200"/>
+      <rect x="60" y="0" width="24" height="132"/>
+      <rect x="84" y="0" width="12" height="60"/>
+      <rect x="740" y="0" width="60" height="200"/>
+      <rect x="716" y="0" width="24" height="132"/>
+      <rect x="704" y="0" width="12" height="60"/>
+    </g>
+    <g id="t">
+      <rect x="262" y="40" width="12" height="84"/><rect x="310" y="40" width="12" height="84"/>
+      <rect x="274" y="52" width="12" height="12"/><rect x="298" y="52" width="12" height="12"/>
+      <rect x="286" y="64" width="12" height="24"/>
+      <rect x="334" y="40" width="12" height="84"/><rect x="334" y="112" width="60" height="12"/>
+      <rect x="406" y="40" width="60" height="12"/><rect x="406" y="112" width="60" height="12"/>
+      <rect x="430" y="52" width="12" height="60"/>
+      <rect x="490" y="40" width="36" height="12"/><rect x="478" y="52" width="12" height="72"/>
+      <rect x="526" y="52" width="12" height="72"/><rect x="478" y="76" width="60" height="12"/>
+    </g>
+    <radialGradient id="glow"><stop offset="0" stop-color="#F2EBD9" stop-opacity=".55"/><stop offset="1" stop-color="#F2EBD9" stop-opacity="0"/></radialGradient>
   </defs>
-  <g fill="#4a2378"><rect x="60" y="30" width="6" height="6"/><rect x="140" y="120" width="6" height="6"/><rect x="700" y="40" width="6" height="6"/><rect x="640" y="130" width="6" height="6"/><rect x="200" y="60" width="6" height="6"/><rect x="590" y="70" width="6" height="6"/></g>
-  <use xlink:href="#t" fill="#2de2e6" transform="translate(6,6)"/>
-  <use xlink:href="#t" fill="url(#g)"/>
-  <rect x="552" y="112" width="12" height="12" fill="#f9f871"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
-  <text x="400" y="165" text-anchor="middle" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#c8b6ff" letter-spacing="3">AI · COMPUTER VISION · ROAD TO IOAI 2027</text>
-  <rect y="188" width="267" height="12" fill="#ff4fd8"/><rect x="267" y="188" width="266" height="12" fill="#7b2ff7"/><rect x="533" y="188" width="267" height="12" fill="#2de2e6"/>
-  <rect width="800" height="200" fill="url(#s)"/>
+
+  <!-- ciel bleu roi + grain -->
+  <rect width="800" height="200" fill="#1B3A8C"/>
+  <rect width="800" height="200" fill="url(#grain)"/>
+
+  <!-- immeubles crème avec fenêtres bleues -->
+  <use xlink:href="#city" fill="#F2EBD9"/>
+  <use xlink:href="#city" fill="url(#win)"/>
+
+  <!-- étoile à 4 branches qui scintille -->
+  <circle cx="620" cy="52" r="26" fill="url(#glow)">
+    <animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <g fill="#F2EBD9">
+    <rect x="618" y="30" width="4" height="44"/>
+    <rect x="598" y="50" width="44" height="4"/>
+    <rect x="614" y="46" width="12" height="12"/>
+  </g>
+
+  <!-- MLIA : lettres crème, ombre bleu nuit -->
+  <use xlink:href="#t" fill="#0E2160" transform="translate(6,6)"/>
+  <use xlink:href="#t" fill="#F2EBD9"/>
+
+  <text x="400" y="158" text-anchor="middle" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#F2EBD9" letter-spacing="3">AI · COMPUTER VISION · ROAD TO IOAI 2027</text>
+
+  <!-- le chemin crème et le petit marcheur -->
+  <g fill="#F2EBD9">
+    <rect x="368" y="188" width="64" height="12"/>
+    <rect x="380" y="180" width="40" height="8"/>
+    <rect x="390" y="174" width="20" height="6"/>
+  </g>
+  <g fill="#0E2160">
+    <rect x="397" y="176" width="6" height="6"/>
+    <rect x="396" y="182" width="8" height="12"/>
+    <rect x="405" y="186" width="4" height="6"/>
+  </g>
 </svg>
