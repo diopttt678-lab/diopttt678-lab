@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/banner.svg" alt="MLIA pixel banner" width="100%"/>
+</p>
+
+<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=14&duration=3000&pause=800&color=1B3A8C&center=true&vCenter=true&width=650&lines=Hi,+I'm+Talla+Diop+(MLIA);Computer+Vision+%2B+Python;Road+to+IOAI+2027+Singapore" alt="typing"/>
 </p>
 
